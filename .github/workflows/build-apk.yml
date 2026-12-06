@@ -1,0 +1,61 @@
+name: Construire l'APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Préparer les bibliothèques de lecture
+        run: npm run build
+
+      - name: Créer le projet Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Utiliser toujours la même clé de signature (mises à jour sans désinstaller)
+        run: |
+          mkdir -p ~/.android
+          cp signing/debug.keystore ~/.android/debug.keystore
+
+      - name: Compiler l'APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Garder l'APK dans les résultats du build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lecteur-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publier l'APK dans les Releases (téléchargeable depuis le téléphone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Lecteur.apk
+          gh release delete derniere-version --yes --cleanup-tag || true
+          gh release create derniere-version Lecteur.apk \
+            --title "Lecteur - dernière version" \
+            --notes "APK à télécharger et installer sur le téléphone."

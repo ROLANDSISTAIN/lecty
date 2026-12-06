@@ -1,0 +1,18 @@
+{
+  "name": "lecteur-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lecteur de documents personnel, sans pub, rapide et hors ligne",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "pdfjs-dist": "^4.10.38",
+    "xlsx": "^0.18.5"
+  }
+}

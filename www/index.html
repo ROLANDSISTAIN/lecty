@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>Lecteur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="home" class="screen">
+    <header class="bar">
+      <h1>Lecteur</h1>
+      <div class="grow"></div>
+      <button id="themeHome" class="icon" aria-label="Changer le thème">◐</button>
+    </header>
+    <main class="homebody">
+      <label class="openbtn" for="file">
+        <span class="openicon">+</span>
+        <span>Ouvrir un document</span>
+      </label>
+      <input id="file" type="file" hidden>
+      <p class="hint">PDF · Word · Excel · PowerPoint · EPUB · texte · images et plus</p>
+      <h2 id="recentTitle" class="hidden">Récents</h2>
+      <ul id="recent" class="recent"></ul>
+    </main>
+  </section>
+
+  <section id="viewer" class="screen hidden">
+    <header class="bar">
+      <button id="backBtn" class="icon" aria-label="Retour">←</button>
+      <div id="vtitle" class="title"></div>
+      <div id="vtools" class="tools"></div>
+      <button id="themeView" class="icon" aria-label="Changer le thème">◐</button>
+    </header>
+    <div id="vbody" class="vbody"></div>
+    <div id="loading" class="loading hidden"><div class="spinner"></div><span>Chargement…</span></div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

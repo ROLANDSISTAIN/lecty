@@ -1,0 +1,8 @@
+{
+  "appId": "com.roland.lecteur",
+  "appName": "Lecteur",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f6f7f8"
+  }
+}
