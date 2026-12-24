@@ -12,6 +12,10 @@ Formats lus : PDF, Word (.docx), Excel / CSV / ODS, PowerPoint (.pptx), EPUB, Op
 
 La clé de signature est fixe : les nouvelles versions s’installent par-dessus l'ancienne, sans perdre tes documents récents.
 
+## Ouvrir un fichier reçu
+
+Touche un fichier (WhatsApp, Gmail, gestionnaire de fichiers) : Lecteur apparaît dans « Ouvrir avec ». Le menu « Partager » fonctionne aussi.
+
 ## Tester sur ordinateur
 
 ```

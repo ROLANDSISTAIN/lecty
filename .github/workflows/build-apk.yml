@@ -33,6 +33,7 @@ jobs:
       - name: Créer le projet Android
         run: |
           npx cap add android
+          node scripts/patch-android.js
           npx cap sync android
 
       - name: Utiliser toujours la même clé de signature (mises à jour sans désinstaller)

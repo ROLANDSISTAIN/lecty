@@ -698,5 +698,21 @@ window.addEventListener('popstate', () => { if (!$('#viewer').classList.contains
 window.addEventListener('dragover', (e) => e.preventDefault());
 window.addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) openPicked(f); });
 $('#vbody').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && !/^https?:/.test(a.getAttribute('href') || '')) e.preventDefault(); });
+/* Fichiers reçus d'Android (Ouvrir avec / Partager) */
+const Incoming = window.Capacitor?.Plugins?.Incoming;
+async function checkIncoming() {
+  try {
+    const r = await Incoming.getPending();
+    if (!r) return;
+    if (r.error) { toast('Impossible de lire ce fichier'); return; }
+    if (!r.path) return;
+    const res = await fetch(window.Capacitor.convertFileSrc('file://' + r.path));
+    if (!res.ok) throw new Error('lecture impossible');
+    const blob = await res.blob();
+    await openPicked(new File([blob], r.name, { type: blob.type, lastModified: r.id ? Math.floor(r.id / 1e6) % 1e12 : Date.now() }));
+  } catch (e) { toast('Impossible d’ouvrir ce fichier'); }
+}
+if (Incoming) { Incoming.addListener('incoming', checkIncoming); checkIncoming(); }
+
 history.replaceState(null, '');
 renderRecents();
